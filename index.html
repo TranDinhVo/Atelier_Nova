@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Ecommerce Store</title>
+    <style>
+        /* ====== ROOT & DESIGN TOKENS ====== */
+        :root {
+            --color-primary: #1e3a5f;
+            --color-secondary: #5a9fd4;
+            --color-accent: #00d4ff;
+            --color-dark: #0f1923;
+            --color-light: #f0f4f8;
+            --color-white: #FFFFFF;
+            --color-border: #d4dce6;
+            --color-text: #1a2a3a;
+            --color-text-light: #5a6c7d;
+            --color-success: #06b16a;
+            --color-error: #e74c3c;
+            
+            --font-family-heading: 'Georgia', 'Garamond', serif;
+            --font-family-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            --transition-fast: 200ms ease-in-out;
+            --transition-normal: 300ms ease-in-out;
+            --transition-slow: 500ms ease-in-out;
+        }
+
+        /* ====== RESET & BASE STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-light);
+        }
+
+        body {
+            font-family: var(--font-family-body);
+            color: var(--color-text);
+            background-color: var(--color-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-fast);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-heading);
+            color: var(--color-dark);
+            font-weight: 600;
+        }
+
+        /* ====== HEADER & NAVIGATION ====== */
+        header {
+            background: var(--color-white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-family-heading);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width var(--transition-fast);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            width: 24px;
+            height: 24px;
+            stroke: var(--color-dark);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--color-accent);
+            color: var(--color-white);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-dark);
+            transition: all var(--transition-fast);
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-light) 100%);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+            color: var(--color-dark);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        /* ====== PRODUCTS SECTION ====== */
+        .products-section {
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            color: var(--color-dark);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-white);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn.active {
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-color: var(--color-accent);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--color-accent);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .product-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-image.loading {
+            background: linear-gradient(90deg, var(--color-secondary) 25%, var(--color-border) 50%, var(--color-secondary) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .product-info {
+            padding: var(--spacing-md);
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-dark);
+            line-height: 1.4;
+        }
+
+        .product-rating {
+            display: flex;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.9rem;
+        }
+
+        .star {
+            color: var(--color-primary);
+        }
+
+        .star.empty {
+            color: var(--color-border);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: var(--spacing-sm);
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-add-cart:hover {
+            background: var(--color-dark);
+        }
+
+        .btn-wishlist {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--color-light);
+            border: 2px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-wishlist:hover {
+            border-color: var(--color-accent);
+            background: var(--color-secondary);
+        }
+
+        .btn-wishlist.active {
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-color: var(--color-accent);
+        }
+
+        /* ====== CART SIDEBAR ====== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--color-white);
+            box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: right var(--transition-normal);
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .cart-header h2 {
+            font-size: 1.5rem;
+            color: var(--color-white);
+        }
+
+        .cart-close {
+            width: 32px;
+            height: 32px;
+            background: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-md);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+            transition: opacity var(--transition-fast);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .cart-item-price {
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            width: fit-content;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            background: var(--color-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .qty-btn:hover {
+            background: var(--color-secondary);
+        }
+
+        .cart-item-remove {
+            color: var(--color-error);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color var(--transition-fast);
+        }
+
+        .cart-item-remove:hover {
+            color: var(--color-dark);
+        }
+
+        .cart-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            color: var(--color-text-light);
+            font-style: italic;
+            text-align: center;
+            padding: var(--spacing-lg);
+        }
+
+        .cart-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--color-border);
+            background: var(--color-light);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .cart-total-price {
+            color: var(--color-accent);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .btn-checkout:hover {
+            background: var(--color-dark);
+        }
+
+        .btn-continue-shopping {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--color-white);
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+        }
+
+        .btn-continue-shopping:hover {
+            background: var(--color-secondary);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-normal);
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ====== NEWSLETTER SECTION ====== */
+        .newsletter {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-white);
+        }
+
+        .newsletter p {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.95;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--spacing-sm);
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            transition: all var(--transition-fast);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+        }
+
+        .newsletter-btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--color-accent);
+            color: var(--color-dark);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 150px;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-section h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            display: block;
+            padding: var(--spacing-xs) 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-section a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-logo {
+            font-family: var(--font-family-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-payments {
+            display: flex;
+            gap: var(--spacing-md);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ====== TOAST NOTIFICATION ====== */
+        .toast {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            right: var(--spacing-lg);
+            background: var(--color-success);
+            color: var(--color-white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            animation: slideIn 300ms ease-in-out;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+            }
+
+            header {
+                padding: var(--spacing-md);
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: var(--spacing-md);
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .filter-bar {
+                gap: var(--spacing-sm);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --spacing-lg: 1.5rem;
+                --spacing-xl: 2rem;
+            }
+
+            .hero {
+                min-height: 50vh;
+                padding: var(--spacing-xl) var(--spacing-md);
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                min-width: auto;
+            }
+
+            .newsletter-btn {
+                width: 100%;
+            }
+
+            .toast {
+                left: var(--spacing-lg);
+                right: var(--spacing-lg);
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== HEADER ====== -->
+    <header>
+        <div class="logo">LUXE</div>
+        <nav id="nav-menu">
+            <a href="#home">Trang chủ</a>
+            <a href="#products">Sản phẩm</a>
+            <a href="#about">Về chúng tôi</a>
+            <a href="#contact">Liên hệ</a>
+        </nav>
+        <div class="header-actions">
+            <div class="cart-icon-wrapper" id="cart-toggle">
+                <svg class="cart-icon" viewBox="0 0 24 24">
+                    <path d="M9 2L6 6H3V8H4L5 20C5 21.1 5.9 22 7 22H17C18.1 22 19 21.1 19 20L20 8H21V6H18L15 2H9ZM11 10H13V18H11V10ZM7 10H9V18H7V10ZM15 10H17V18H15V10Z"/>
+                </svg>
+                <div class="cart-badge" id="cart-count">0</div>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero" id="home">
+        <h1>Khám phá sự sang trọng</h1>
+        <p>Bộ sưu tập độc quyền của những sản phẩm cao cấp được lựa chọn kỹ lưỡng</p>
+        <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView()">
+            Khám phá ngay
+        </button>
+    </section>
+
+    <!-- ====== PRODUCTS SECTION ====== -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">Bộ sưu tập mới nhất</h2>
+        
+        <div class="filter-bar" id="filter-bar">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="accessories">Phụ kiện</button>
+            <button class="filter-btn" data-filter="fashion">Thời trang</button>
+            <button class="filter-btn" data-filter="lifestyle">Lối sống</button>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <!-- ====== NEWSLETTER SECTION ====== -->
+    <section class="newsletter" id="about">
+        <h2>Nhận ưu đãi độc quyền</h2>
+        <p>Đăng ký nhận thông tin về sản phẩm mới và ưu đãi đặc biệt</p>
+        <form class="newsletter-form" id="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Nhập email của bạn" required>
+            <button type="submit" class="newsletter-btn">Đăng ký</button>
+        </form>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer id="contact">
+        <div class="footer-content">
+            <!-- Logo & Description -->
+            <div>
+                <div class="footer-logo">LUXE</div>
+                <p class="footer-description">Mang đến những sản phẩm tinh tế và sang trọng cho cuộc sống của bạn. Chúng tôi cam kết chất lượng hàng đầu và dịch vụ khách hàng tuyệt vời.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook">f</a>
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="Twitter">𝕏</a>
+                    <a href="#" class="social-link" title="LinkedIn">in</a>
+                </div>
+            </div>
+
+            <!-- Shop Links -->
+            <div class="footer-section">
+                <h3>Cửa hàng</h3>
+                <ul>
+                    <li><a href="#">Bộ sưu tập mới</a></li>
+                    <li><a href="#">Sản phẩm bán chạy</a></li>
+                    <li><a href="#">Giảm giá</a></li>
+                    <li><a href="#">Tất cả sản phẩm</a></li>
+                    <li><a href="#">Danh sách yêu thích</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-section">
+                <h3>Hỗ trợ khách hàng</h3>
+                <ul>
+                    <li><a href="#">Liên hệ</a></li>
+                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                    <li><a href="#">Chính sách vận chuyển</a></li>
+                    <li><a href="#">Đổi trả sản phẩm</a></li>
+                    <li><a href="#">Theo dõi đơn hàng</a></li>
+                </ul>
+            </div>
+
+            <!-- Company Info -->
+            <div class="footer-section">
+                <h3>Về chúng tôi</h3>
+                <ul>
+                    <li><a href="#">Câu chuyện của LUXE</a></li>
+                    <li><a href="#">Tuyên bố quyền riêng tư</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách cookie</a></li>
+                    <li><a href="#">Bản đồ trang web</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2024 LUXE. Bảo lưu mọi quyền.</p>
+            <div class="footer-payments">
+                <span>💳 Visa</span>
+                <span>💳 Mastercard</span>
+                <span>🅿️ PayPal</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== CART SIDEBAR ====== -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Giỏ hàng</h2>
+            <button class="cart-close" id="cart-close">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span class="cart-total-price" id="cart-total">$0.00</span>
+            </div>
+            <button class="btn-checkout">Thanh toán</button>
+            <button class="btn-continue-shopping" id="continue-shopping">Tiếp tục mua sắm</button>
+        </div>
+    </div>
+
+    <script>
+        // ====== PRODUCT DATA ====== 
+        const products = [
+            {
+                id: 1,
+                name: 'Túi xách cao cấp da lộn',
+                category: 'accessories',
+                price: 89.99,
+                image: 'https://picsum.photos/300/300?random=1',
+                rating: 5,
+                description: 'Túi xách thời trang với thiết kế sang trọng'
+            },
+            {
+                id: 2,
+                name: 'Áo sơ mi cotton tinh tế',
+                category: 'fashion',
+                price: 64.99,
+                image: 'https://picsum.photos/300/300?random=2',
+                rating: 4,
+                description: 'Áo sơ mi 100% cotton nguyên chất'
+            },
+            {
+                id: 3,
+                name: 'Mũ béret thanh lịch',
+                category: 'fashion',
+                price: 45.99,
+                image: 'https://picsum.photos/300/300?random=3',
+                rating: 5,
+                description: 'Mũ béret kinh điển Pháp'
+            },
+            {
+                id: 4,
+                name: 'Nước hoa khuynh đảo',
+                category: 'lifestyle',
+                price: 72.99,
+                image: 'https://picsum.photos/300/300?random=4',
+                rating: 5,
+                description: 'Nước hoa chiết xuất tự nhiên'
+            },
+            {
+                id: 5,
+                name: 'Tập sổ da cao cấp',
+                category: 'accessories',
+                price: 38.99,
+                image: 'https://picsum.photos/300/300?random=5',
+                rating: 4,
+                description: 'Tập sổ ghi chú bìa da thật'
+            },
+            {
+                id: 6,
+                name: 'Quần jean denim sang trọng',
+                category: 'fashion',
+                price: 82.99,
+                image: 'https://picsum.photos/300/300?random=6',
+                rating: 5,
+                description: 'Quần jean chất liệu denim hạng A'
+            },
+            {
+                id: 7,
+                name: 'Đồng hồ tay điểu nghệ',
+                category: 'accessories',
+                price: 125.99,
+                image: 'https://picsum.photos/300/300?random=7',
+                rating: 5,
+                description: 'Đồng hồ cơ cao cấp Thụy Sĩ'
+            },
+            {
+                id: 8,
+                name: 'Thảm lót yoga cao cấp',
+                category: 'lifestyle',
+                price: 48.99,
+                image: 'https://picsum.photos/300/300?random=8',
+                rating: 4,
+                description: 'Thảm yoga TPE an toàn tuyệt đối'
+            },
+            {
+                id: 9,
+                name: 'Giày da nam thanh lịch',
+                category: 'fashion',
+                price: 95.99,
+                image: 'https://picsum.photos/300/300?random=9',
+                rating: 5,
+                description: 'Giày oxford da bò thật 100%'
+            },
+            {
+                id: 10,
+                name: 'Kính mặt trời cao cấp',
+                category: 'accessories',
+                price: 76.99,
+                image: 'https://picsum.photos/300/300?random=10',
+                rating: 4,
+                description: 'Kính mắt UV 400 bảo vệ tuyệt đối'
+            },
+            {
+                id: 11,
+                name: 'Vớ merino cao cấp',
+                category: 'lifestyle',
+                price: 28.99,
+                image: 'https://picsum.photos/300/300?random=11',
+                rating: 5,
+                description: 'Vớ merino tự nhiên thoáng khí'
+            },
+            {
+                id: 12,
+                name: 'Áo khoác dạ lịch lãm',
+                category: 'fashion',
+                price: 120.99,
+                image: 'https://picsum.photos/300/300?random=12',
+                rating: 5,
+                description: 'Áo khoác dạ Italy cao cấp'
+            }
+        ];
+
+        // ====== CART STATE ====== 
+        let cart = [];
+
+        // ====== DOM ELEMENTS ====== 
+        const productsGrid = document.getElementById('products-grid');
+        const filterBar = document.getElementById('filter-bar');
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartClose = document.getElementById('cart-close');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCountBadge = document.getElementById('cart-count');
+        const cartTotal = document.getElementById('cart-total');
+        const continueShopping = document.getElementById('continue-shopping');
+        const newsletterForm = document.getElementById('newsletter-form');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        // ====== RENDER PRODUCTS ====== 
+        function renderProducts(filter = 'all') {
+            productsGrid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image loading">
+                        <img src="${product.image}" 
+                             alt="${product.name}"
+                             loading="lazy"
+                             onload="this.parentElement.classList.remove('loading')"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23E8D5C4%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%23999%22%3EImage not found%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-rating">
+                            ${'⭐'.repeat(product.rating)}${'☆'.repeat(5-product.rating)}
+                        </div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                                Thêm vào giỏ
+                            </button>
+                            <button class="btn-wishlist" onclick="toggleWishlist(this)" title="Thêm vào yêu thích">
+                                ♡
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // ====== FILTER FUNCTIONALITY ====== 
+        filterBar.addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-btn')) {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                renderProducts(e.target.dataset.filter);
+            }
+        });
+
+        // ====== ADD TO CART ====== 
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const cartItem = cart.find(item => item.id === productId);
+
+            if (cartItem) {
+                cartItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCart();
+            showToast(`${product.name} đã được thêm vào giỏ`);
+        }
+
+        // ====== REMOVE FROM CART ====== 
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // ====== UPDATE QUANTITY ====== 
+        function updateQuantity(productId, change) {
+            const item = cart.find(p => p.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // ====== UPDATE CART UI ====== 
+        function updateCart() {
+            // Update cart badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountBadge.textContent = totalItems;
+
+            // Update cart items display
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="cart-empty">Giỏ hàng của bạn trống</div>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <div class="cart-item-remove" onclick="removeFromCart(${item.id})">Xóa</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Update total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = '$' + total.toFixed(2);
+        }
+
+        // ====== CART SIDEBAR TOGGLE ====== 
+        cartToggle.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+            cartOverlay.classList.add('active');
+        });
+
+        cartClose.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        });
+
+        cartOverlay.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        });
+
+        continueShopping.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        });
+
+        // ====== WISHLIST TOGGLE ====== 
+        function toggleWishlist(button) {
+            button.classList.toggle('active');
+            button.textContent = button.classList.contains('active') ? '❤' : '♡';
+        }
+
+        // ====== NEWSLETTER FORM ====== 
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            showToast(`Cảm ơn! Chúng tôi sẽ gửi ưu đãi đến ${email}`);
+            e.target.reset();
+        });
+
+        // ====== MOBILE MENU TOGGLE ====== 
+        menuToggle.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            navMenu.style.position = 'absolute';
+            navMenu.style.top = '100%';
+            navMenu.style.left = '0';
+            navMenu.style.right = '0';
+            navMenu.style.flexDirection = 'column';
+            navMenu.style.backgroundColor = 'var(--color-white)';
+            navMenu.style.padding = 'var(--spacing-md)';
+            navMenu.style.gap = 'var(--spacing-md)';
+            navMenu.style.borderTop = '1px solid var(--color-border)';
+        });
+
+        // ====== TOAST NOTIFICATION ====== 
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 300ms ease-in-out';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ====== INITIALIZE ====== 
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCart();
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.style.display = 'none';
+                });
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>
